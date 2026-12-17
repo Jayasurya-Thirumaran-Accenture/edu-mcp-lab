@@ -1,0 +1,20 @@
+# Claude Code — personal, machine-local settings and secrets (never commit)
+.claude/settings.local.json
+
+# Learner-generated work: keep the folder, ignore its contents
+output/*
+!output/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Python / Node caches (only appear if someone runs tooling here)
+__pycache__/
+*.pyc
+.venv/
+node_modules/

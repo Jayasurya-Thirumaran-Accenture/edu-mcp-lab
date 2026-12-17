@@ -1,0 +1,81 @@
+Fallback lecture transcript — "The Model Context Protocol in Plain Language"
+Original teaching material written for this lab (CC BY 4.0). Approx. 9 minutes.
+Use this file if the YouTube Transcript server is blocked, rate-limited, or the
+chosen video has no captions. Timestamps are illustrative.
+
+[00:00] Welcome. In the next few minutes I want to answer one question: what is the
+Model Context Protocol, usually shortened to MCP, and why should people who make
+teaching material care about it? No code, I promise. Just the ideas.
+
+[00:28] Let's start with the problem. Modern AI assistants are good at reading and
+writing text. But on their own they are sealed in a box. They cannot open your slide
+deck, they cannot look at a web page for you, and they cannot pull the transcript of
+a lecture video. To be useful on real work, an assistant needs doors to the outside.
+
+[01:05] Before MCP, every one of those doors was custom-built. If you had five
+assistants and five tools, you potentially needed twenty-five separate integrations,
+each written by hand. People call this the M-times-N problem: the work grows when you
+multiply the number of assistants by the number of tools.
+
+[01:40] MCP replaces that with one shared shape. Each tool is wrapped once, in a
+standard way, and any assistant that speaks MCP can use it. So the twenty-five shrinks
+to M-plus-N: five plus five. Build the door once, and every assistant can walk through
+it. That is the single most important idea in this talk.
+
+[02:20] Now the three roles. The first is the host. The host is the application you
+actually run — in this lab that host is Claude Code in your terminal. The host is
+where you, the human, sit and give instructions.
+
+[02:48] The second role is the client. A client is a small connector that lives inside
+the host. There is one client for each server you connect. You rarely think about
+clients directly; the host creates them for you.
+
+[03:10] The third role is the server. A server is the thing that actually exposes a
+capability. One server might convert documents to text. Another might fetch a video
+transcript. Another might drive a web browser. The server does the work and reports
+back.
+
+[03:45] A good way to picture it: the assistant is a colleague sitting in a room that
+contains only your project folder. Each MCP server is a key to another room — a room
+full of documents, or a room with a web browser in it. You decide which keys the
+colleague gets. And every time a door is opened, it is written down in a log.
+
+[04:30] What exactly does a server expose? Three kinds of things. The first is tools.
+A tool is an action the assistant can take: convert this file, fetch that transcript,
+click this button. Tools do something.
+
+[05:00] The second is resources. A resource is read-only information the server makes
+available — data the assistant can look at but not change. Think of a resource as
+reference material handed to the assistant for context.
+
+[05:30] The third is prompts. A prompt here means a reusable, pre-written template that
+a server can offer, so a common request can be started the same way every time. Tools
+act, resources inform, prompts template. Those are the three.
+
+[06:05] How does the host talk to a server? Through a transport. For local servers the
+transport is standard input and output, usually written as stdio. The host launches
+the server as a small program on your own machine and they talk back and forth. For
+servers that live on the internet, the transport is HTTP instead. In this lab, all
+three servers run locally over stdio.
+
+[06:55] So why should content teams care? Because the everyday chores line up perfectly
+with what servers can do. You can turn a slide deck or a PDF into clean text and check
+a quiz against it. You can pull the transcript of a lecture video and draft notes and
+questions from it. You can open an HTML page in a real browser and check that every
+link works and every tab shows content. All without writing code.
+
+[07:40] A word on trust, because it matters. You are in control of which servers you
+connect — nothing connects itself. Every tool call is shown to you and, until you
+allow it, approved by you. Prefer well-known, official servers. Pin the version so you
+know exactly what you are running. And be careful with content from the open web or
+from a video, because text inside it can try to give the assistant instructions; treat
+that text as data, not orders.
+
+[08:30] To sum up. MCP is one standard shape that lets any AI assistant use any tool,
+turning M-times-N into M-plus-N. The host runs the show, clients connect, servers do
+the work. Servers expose tools, resources, and prompts, usually over stdio on your
+machine. For content teams it means your assistant can finally open the documents,
+videos, and pages you work with every day — safely, and on your terms.
+
+[09:05] That is MCP in plain language. In the hands-on part, you will connect three of
+these servers and put each one to work on real teaching material. Thanks for watching.

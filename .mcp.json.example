@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "markitdown": {
+      "command": "uvx",
+      "args": ["markitdown-mcp==0.0.1a9"]
+    },
+    "youtube-transcript": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@kimtaeyoon83/mcp-server-youtube-transcript@0.1.1"]
+    },
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "npx", "@playwright/mcp@0.0.87"]
+    }
+  }
+}

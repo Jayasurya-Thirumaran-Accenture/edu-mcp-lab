@@ -1,0 +1,3 @@
+# This folder holds everything Claude Code generates during the lab.
+# It is intentionally empty in the starter repo. Your .gitignore keeps the
+# folder but ignores its contents, so your generated files stay out of git.
